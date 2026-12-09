@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ԴԵՂԱՏՈՒՆ №4 • ԳԻՇԵՐԱՅԻՆ ՀԵՐԹԱՊԱՀՈՒԹՅՈՒՆ (1978)</title>
+  <meta name="description" content="1978 թ. Երևան, Կոմիտասի պողոտա • Դեղատուն №4-ի գիշերային տեղազննություն" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Armenian:wght@400;600;700&family=Special+Elite&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0d1117;
+      --bg-surface: #161b22;
+      --bg-panel: #1f242c;
+      --border-color: #3b2e21;
+      --accent-amber: #d97706;
+      --accent-gold: #fbbf24;
+      --accent-red: #8b2626;
+      --accent-red-hover: #a82c2c;
+      --accent-green: #1b4332;
+      --accent-green-border: #2d6a4f;
+      --text-main: #e8ded0;
+      --text-muted: #8c7d6b;
+      --stamp-red: #b91c1c;
+      --paper-bg: #e8dec8;
+      --paper-border: #3a2c1f;
+      --paper-text: #1f1913;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Noto Serif Armenian', serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 50% 20%, rgba(217, 119, 6, 0.08) 0%, transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(139, 38, 38, 0.05) 0%, transparent 50%),
+        linear-gradient(rgba(13, 17, 23, 0.96), rgba(13, 17, 23, 0.98));
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, transparent 55%, rgba(0, 0, 0, 0.85) 100%);
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .modal-container {
+      position: relative;
+      width: 100%;
+      max-width: 980px;
+      background-color: var(--bg-surface);
+      border: 2px solid #453628;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.95);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+      max-height: 94vh;
+    }
+
+    .modal-header {
+      background-color: #12151b;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      background-color: var(--accent-green);
+      border: 1px solid rgba(45, 106, 79, 0.8);
+      color: #6ee7b7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Share Tech Mono', monospace;
+      font-weight: bold;
+      font-size: 14px;
+      box-shadow: inset 0 0 8px rgba(0,0,0,0.6);
+      flex-shrink: 0;
+    }
+
+    .header-title-box h2 {
+      font-family: 'Courier Prime', 'Special Elite', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #d4a373;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .header-title-box p {
+      font-size: 11px;
+      font-family: 'Share Tech Mono', monospace;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .stamp-red {
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.7);
+      padding: 1px 6px;
+      font-size: 9px;
+      letter-spacing: 1px;
+      font-family: 'Share Tech Mono', monospace;
+      border-radius: 2px;
+      background: rgba(185, 28, 28, 0.12);
+      text-transform: uppercase;
+    }
+
+    .close-btn {
+      background-color: #221c16;
+      border: 1px solid #4a3928;
+      color: #a89883;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+
+    .close-btn:hover {
+      background-color: #342a20;
+      color: #fff;
+    }
+
+    .modal-body {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background-color: #0d1117;
+      flex: 1;
+    }
+
+    .image-stage {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      background-color: #07090d;
+      border: 1px solid #382c20;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* EXACT CSS REQUIREMENT - ZERO LETTERBOXING, NO ZOOM */
+    .inspection-photo {
+      width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      display: block;
+      user-select: none;
+    }
+
+    /* Reticle pulse */
+    @keyframes reticle-pulse {
+      0% { transform: scale(0.92); opacity: 0.8; }
+      50% { transform: scale(1.16); opacity: 0.3; }
+      100% { transform: scale(0.92); opacity: 0.8; }
+    }
+
+    .reticle-pulse {
+      animation: reticle-pulse 2s infinite ease-in-out;
+    }
+
+    /* Hotspot buttons */
+    .hotspot-btn {
+      position: absolute;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.15s ease-out;
+      outline: none;
+    }
+
+    .hotspot-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .hotspot-btn:active {
+      transform: scale(0.95);
+    }
+
+    .hotspot-circle {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hotspot-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-gold);
+      background-color: rgba(22, 18, 14, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(217, 119, 6, 0.6);
+      font-size: 20px;
+      color: #fff;
+      transition: background-color 0.2s;
+    }
+
+    .hotspot-icon.bell {
+      background-color: var(--accent-red);
+    }
+
+    .hotspot-icon.bell:hover {
+      background-color: var(--accent-red-hover);
+    }
+
+    .hotspot-label {
+      margin-top: 8px;
+      padding: 4px 10px;
+      background-color: rgba(0, 0, 0, 0.92);
+      color: #fde68a;
+      border: 1px solid var(--accent-amber);
+      border-radius: 4px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+      white-space: nowrap;
+    }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: rgba(0, 0, 0, 0.85);
+      border: 1px solid #524130;
+      color: #ded1be;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+    }
+
+    /* Dialogue Box */
+    .dialogue-box {
+      width: 100%;
+      background-color: #161b22;
+      border: 2px solid #473a2c;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dialogue-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #382d21;
+      padding-bottom: 8px;
+    }
+
+    .speaker-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .speaker-name {
+      font-family: 'Courier Prime', monospace;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--accent-gold);
+      letter-spacing: 0.05em;
+    }
+
+    .btn-replay {
+      background-color: #2b2218;
+      border: 1px solid #62513e;
+      color: #fde68a;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-replay:hover {
+      background-color: #3d3123;
+      border-color: var(--accent-gold);
+    }
+
+    .btn-replay.speaking {
+      background-color: rgba(217, 119, 6, 0.3);
+      border-color: var(--accent-gold);
+    }
+
+    .dialogue-text {
+      background-color: #0f1318;
+      border: 1px solid #4d3c2b;
+      border-radius: 6px;
+      padding: 14px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #ded3c1;
+    }
+
+    .dialogue-text.suspicious {
+      color: #fca5a5;
+      border-color: #7f1d1d;
+    }
+
+    .dialogue-text.authorized {
+      color: #a7f3d0;
+      border-color: #065f46;
+    }
+
+    /* Badge Form */
+    .badge-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .badge-input {
+      flex: 1;
+      background-color: #0b0e13;
+      border: 1px solid #63503d;
+      color: var(--accent-gold);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 14px;
+      padding: 10px 14px;
+      border-radius: 4px;
+      outline: none;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+      transition: border-color 0.2s;
+    }
+
+    .badge-input::placeholder {
+      color: #78644f;
+    }
+
+    .badge-input:focus {
+      border-color: var(--accent-gold);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.6), 0 0 8px rgba(251, 191, 36, 0.2);
+    }
+
+    .btn-submit {
+      background-color: var(--accent-red);
+      color: #fff;
+      border: 1px solid rgba(239, 68, 68, 0.7);
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--accent-red-hover);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.97);
+    }
+
+    .error-msg {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11.5px;
+      color: #f87171;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Forensic Evidence Card */
+    .ledger-card {
+      width: 100%;
+      background-color: var(--paper-bg);
+      border: 4px solid var(--paper-border);
+      border-radius: 8px;
+      padding: 18px;
+      color: var(--paper-text);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-family: 'Courier Prime', monospace;
+    }
+
+    .ledger-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      border-bottom: 2px solid #544332;
+      padding-bottom: 8px;
+      gap: 12px;
+    }
+
+    .ledger-title-group h3 {
+      font-size: 15px;
+      font-weight: bold;
+      color: #2a1d12;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ledger-sub {
+      font-size: 10px;
+      font-family: 'Share Tech Mono', monospace;
+      color: #6c5844;
+      margin-top: 3px;
+    }
+
+    .ledger-body {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #2a2016;
+      border-left: 3px solid #826e58;
+      padding-left: 12px;
+    }
+
+    .ledger-footer {
+      border-top: 1px solid rgba(130, 110, 88, 0.4);
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: #544332;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .input-row {
+        flex-direction: column;
+      }
+      .btn-submit {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="modal-container" id="pharmacyModal" role="dialog" aria-labelledby="modalTitle">
+    <!-- Header -->
+    <header class="modal-header">
+      <div class="header-left">
+        <div class="header-badge">№4</div>
+        <div class="header-title-box">
+          <h2 id="modalTitle">
+            ԴԵՂԱՏՈՒՆ №4 • ԳԻՇԵՐԱՅԻՆ ՀԵՐԹԱՊԱՀՈՒԹՅՈՒՆ
+            <span class="stamp-red">ՔՐ. ԳՈՐԾ №001</span>
+          </h2>
+          <p>Կոմիտասի պողոտա • Գիշերային պատուհան • Խիստ հաշվառման նյութեր (1978 թ.)</p>
+        </div>
+      </div>
+      <button class="close-btn" id="closeBtn" title="Փակել">✕</button>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="modal-body">
+      <!-- Image Stage -->
+      <div class="image-stage" id="imageStage">
+        <img 
+          id="scenePhoto" 
+          class="inspection-photo" 
+          src="/images/pharmacy-street.png" 
+          alt="Դեղատուն №4 տեսարան" 
+        />
+
+        <!-- STEP 1: Street View - Click on window hotspot -->
+        <button class="hotspot-btn" id="approachWindowBtn" style="top: 50%; left: 50%; transform: translate(-50%, -50%);">
+          <div class="hotspot-circle">
+            <span class="hotspot-circle reticle-pulse" style="position: absolute; width: 60px; height: 60px; border-radius: 50%; border: 2px solid rgba(251, 191, 36, 0.6);"></span>
+            <div class="hotspot-icon">🪟</div>
+          </div>
+          <span class="hotspot-label">[ 🪟 ՄՈՏԵՆԱԼ ԳԻՇԵՐԱՅԻՆ ՊԱՏՈՒՀԱՆԻՆ ]</span>
+        </button>
+
+        <!-- STEP 2: Window View - Click the ring near the window -->
+        <button class="hotspot-btn" id="ringBellBtn" style="top: 48%; right: 22%; transform: translateY(-50%); display: none;">
+          <div class="hotspot-circle">
+            <span class="hotspot-circle reticle-pulse" style="position: absolute; width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(251, 191, 36, 0.7);"></span>
+            <div class="hotspot-icon bell">🔔</div>
+          </div>
+          <span class="hotspot-label" id="ringBellLabel">[ 🔔 ԶԱՆԳԻ ԿՈՃԱԿ ]</span>
+        </button>
+
+        <!-- Stage hint for Step 2 -->
+        <div class="stage-hint" id="stageHint" style="display: none;">
+          Սեղմե՛ք պատուհանի մոտ գտնվող զանգի կոճակը
+        </div>
+      </div>
+
+      <!-- Dialogue Section (States 3, 4A, 4B) -->
+      <section class="dialogue-box" id="dialogueBox" style="display: none;">
+        <div class="dialogue-header">
+          <div class="speaker-meta">
+            <span class="stamp-red">ՎԿԱ / ՀԵՐԹԱՊԱՀ</span>
+            <span class="speaker-name">ՀԵՐԹԱՊԱՀ ԴԵՂԱԳՈՐԾ</span>
+          </div>
+          <button class="btn-replay" id="replayBtn">
+            <span>🔊 Լսել կրկին</span>
+          </button>
+        </div>
+
+        <div class="dialogue-text" id="dialogueText"></div>
+
+        <!-- Input Form (Pharmacist / Suspicious) -->
+        <form class="badge-form" id="badgeForm" onsubmit="event.preventDefault(); handleBadgeSubmit();">
+          <div class="input-row">
+            <input 
+              type="text" 
+              id="badgeInput" 
+              class="badge-input" 
+              placeholder="Մուտքագրեք վկայականի համարը (№ HF-...)" 
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-submit">[ Հաստատել ]</button>
+          </div>
+          <div class="error-msg" id="badgeError" style="display: none;">
+            ⚠️ ՍԽԱԼ ՎԿԱՅԱԿԱՆ: ԴԵՂԱԳՈՐԾԸ ՉԻ ՎՍՏԱՀՈՒՄ: ՄՈՒՏՔԱԳՐԵՔ ՃԻՇՏ ԾԱԾԿԱԳԻՐԸ (ՕՐ.՝ 0418 կամ HF-0418):
+          </div>
+        </form>
+      </section>
+
+      <!-- STEP 4B: Forensic Evidence Card -->
+      <section class="ledger-card" id="ledgerCard" style="display: none;">
+        <div class="ledger-header">
+          <div class="ledger-title-group">
+            <h3>
+              <span class="stamp-red">ԻՐԵՂԵՆ ԱՊԱՑՈՒՅՑ</span>
+              ՕԲՅԵԿՏ՝ ՀԱՇՎԱՌՄԱՆ ՄԱՏՅԱՆ
+            </h3>
+            <div class="ledger-sub">ԴԵՂԱՏՈՒՆ №4 • ԽԻՍՏ ՀԱՇՎԱՌՄԱՆ ԴԵՂԵՐԻ ԳՐԱՆՑԱՄԱՏՅԱՆ (1978 Թ.)</div>
+          </div>
+          <span style="color: #065f46; background: #d1fae5; border: 1px solid #10b981; padding: 2px 8px; border-radius: 4px; font-family: 'Share Tech Mono', monospace; font-size: 11px; font-weight: bold;">
+            ✓ ԿՈԴ 0418 ԸՆԴՈՒՆՎԱԾ
+          </span>
+        </div>
+
+        <!-- Photo Plate of the Accounting Ledger -->
+        <div class="ledger-photo-container" style="border: 2px solid #544332; border-radius: 8px; overflow: hidden; background-color: #0d1117; box-shadow: 0 10px 30px rgba(0,0,0,0.8); margin: 4px 0;">
+          <img 
+            src="/images/pharmacy-ledger.jpg" 
+            alt="ՀԱՇՎԱՌՄԱՆ ՄԱՏՅԱՆ" 
+            class="inspection-photo"
+            style="width: 100%; height: auto; max-height: 460px; object-fit: contain; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); display: block;"
+          />
+        </div>
+
+        <div class="ledger-footer">
+          <span>ԱՐՁԱՆԱԳՐՈՒԹՅԱՆ ՀԱՎԵԼՎԱԾ №4-Դ</span>
+          <span style="color: #065f46; font-weight: bold;">✓ ԳՐԱՌՈՒՄՆԵՐԸ ԿՑՎԱԾ ԵՆ ՔՐԵԱԿԱՆ ԳՈՐԾԻՆ</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ==========================================
+    // EXACT ASSETS SPECIFIED BY USER
+    // ==========================================
+    const ASSETS = {
+      images: {
+        street: '/images/pharmacy-street.png',
+        window: '/images/pharmacy-window.png',
+        pharmacist: '/images/pharmacy-pharmacist.png',
+        suspicious: '/images/pharmacy-suspicious.png',
+        authorized: '/images/pharmacy-authorized.png',
+        ledgerDocument: '/images/pharmacy-ledger.jpg'
+      },
+      audio: {
+        pharmacist: 'https://files.catbox.moe/yhd541.mp3',
+        suspicious: 'https://files.catbox.moe/fhz45i.mp3',
+        authorized: 'https://files.catbox.moe/h32a7z.mp3'
+      }
+    };
+
+    // Preload all 5 images on window load
+    window.addEventListener('load', () => {
+      Object.values(ASSETS.images).forEach(url => {
+        const img = new Image();
+        img.src = url;
+      });
+    });
+
+    // ==========================================
+    // CRITICAL AUDIO MANAGEMENT
+    // ==========================================
+    window.currentAudio = null;
+
+    function stopAndResetAudio() {
+      if (window.currentAudio) {
+        window.currentAudio.pause();
+        window.currentAudio.currentTime = 0;
+        window.currentAudio = null;
+      }
+      const replayBtn = document.getElementById('replayBtn');
+      if (replayBtn) replayBtn.classList.remove('speaking');
+    }
+
+    function playStateVoiceover(stateKey) {
+      stopAndResetAudio();
+      const audioUrl = ASSETS.audio[stateKey];
+      if (!audioUrl) return;
+
+      const audio = new Audio(audioUrl);
+      window.currentAudio = audio;
+
+      const replayBtn = document.getElementById('replayBtn');
+      if (replayBtn) replayBtn.classList.add('speaking');
+
+      audio.onended = () => {
+        if (replayBtn) replayBtn.classList.remove('speaking');
+        window.currentAudio = null;
+      };
+
+      audio.onerror = () => {
+        if (replayBtn) replayBtn.classList.remove('speaking');
+        window.currentAudio = null;
+      };
+
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          if (replayBtn) replayBtn.classList.remove('speaking');
+        });
+      }
+    }
+
+    // Soviet metallic electric vibrating doorbell ring
+    function playDoorbellRing() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        // 50Hz Soviet mains electromagnetic coil buzz
+        const buzzOsc = ctx.createOscillator();
+        const buzzGain = ctx.createGain();
+        buzzOsc.type = 'sawtooth';
+        buzzOsc.frequency.setValueAtTime(50, now);
+        buzzGain.gain.setValueAtTime(0.045, now);
+        buzzGain.gain.linearRampToValueAtTime(0.04, now + 0.32);
+        buzzGain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        buzzOsc.connect(buzzGain);
+        buzzGain.connect(ctx.destination);
+        buzzOsc.start(now);
+        buzzOsc.stop(now + 0.38);
+
+        // Rapid metallic clapper hammer hitting the brass bell dome (Soviet electric vibrator chime)
+        const numStrikes = 9;
+        const strikeInterval = 0.035; // ~28 Hz striker frequency
+
+        for (let i = 0; i < numStrikes; i++) {
+          const strikeTime = now + (i * strikeInterval);
+          const isLast = (i === numStrikes - 1);
+          const decayTime = isLast ? 0.85 : 0.09;
+          const strikeVol = isLast ? 0.32 : 0.18 + Math.random() * 0.05;
+
+          // Metallic bell harmonics (classic brass gong)
+          const frequencies = [1046, 1568, 2349, 3720];
+          const gains = [strikeVol, strikeVol * 0.65, strikeVol * 0.4, strikeVol * 0.2];
+
+          frequencies.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq + (Math.random() * 8 - 4), strikeTime);
+            g.gain.setValueAtTime(gains[idx], strikeTime);
+            g.gain.exponentialRampToValueAtTime(0.001, strikeTime + decayTime);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(strikeTime);
+            osc.stop(strikeTime + decayTime + 0.05);
+          });
+
+          // Sharp metallic clatter transient for each hammer impact
+          const clickOsc = ctx.createOscillator();
+          const clickGain = ctx.createGain();
+          clickOsc.type = 'triangle';
+          clickOsc.frequency.setValueAtTime(2800, strikeTime);
+          clickOsc.frequency.exponentialRampToValueAtTime(450, strikeTime + 0.018);
+          clickGain.gain.setValueAtTime(0.12, strikeTime);
+          clickGain.gain.exponentialRampToValueAtTime(0.001, strikeTime + 0.02);
+          clickOsc.connect(clickGain);
+          clickGain.connect(ctx.destination);
+          clickOsc.start(strikeTime);
+          clickOsc.stop(strikeTime + 0.025);
+        }
+      } catch (e) {
+        console.warn('Soviet doorbell audio error:', e);
+      }
+    }
+
+    // ==========================================
+    // STATE MACHINE CONTROLLER
+    // ==========================================
+    let currentState = 'street'; // 'street' | 'window' | 'pharmacist' | 'suspicious' | 'authorized'
+
+    const scenePhoto = document.getElementById('scenePhoto');
+    const approachWindowBtn = document.getElementById('approachWindowBtn');
+    const ringBellBtn = document.getElementById('ringBellBtn');
+    const ringBellLabel = document.getElementById('ringBellLabel');
+    const stageHint = document.getElementById('stageHint');
+    const dialogueBox = document.getElementById('dialogueBox');
+    const dialogueText = document.getElementById('dialogueText');
+    const badgeForm = document.getElementById('badgeForm');
+    const badgeInput = document.getElementById('badgeInput');
+    const badgeError = document.getElementById('badgeError');
+    const ledgerCard = document.getElementById('ledgerCard');
+    const replayBtn = document.getElementById('replayBtn');
+
+    function setState(newState) {
+      currentState = newState;
+      stopAndResetAudio();
+
+      if (ASSETS.images[newState]) {
+        scenePhoto.src = ASSETS.images[newState];
+      }
+
+      // Hide all dynamic elements first
+      approachWindowBtn.style.display = 'none';
+      ringBellBtn.style.display = 'none';
+      stageHint.style.display = 'none';
+      dialogueBox.style.display = 'none';
+      badgeForm.style.display = 'none';
+      badgeError.style.display = 'none';
+      ledgerCard.style.display = 'none';
+
+      switch (newState) {
+        case 'street':
+          approachWindowBtn.style.display = 'flex';
+          break;
+
+        case 'window':
+          ringBellBtn.style.display = 'flex';
+          stageHint.style.display = 'block';
+          ringBellLabel.textContent = '[ 🔔 ԶԱՆԳԻ ԿՈՃԱԿ ]';
+          ringBellBtn.disabled = false;
+          break;
+
+        case 'pharmacist':
+          dialogueBox.style.display = 'flex';
+          badgeForm.style.display = 'flex';
+          dialogueText.className = 'dialogue-text';
+          dialogueText.innerHTML = '«Էլի՞ սկսվեց... Լսե՛ք, գիշերվա ժամը երեքն է, ես հոգնել եմ կրկնելուց՝ առանց հատուկ դեղատոմսի ոչ մի ամպուլա չի տրվում։ Ո՞վ եք դուք ընդհանրապես և ի՞նչ իրավունքով եք պահանջում ներքին մատյանը։ Եթե իսկապես քննչականից եք՝ վկայականի համարը ասե՛ք, թե չէ փակում եմ պատուհանը։»';
+          playStateVoiceover('pharmacist');
+          badgeInput.focus();
+          break;
+
+        case 'suspicious':
+          dialogueBox.style.display = 'flex';
+          badgeForm.style.display = 'flex';
+          badgeError.style.display = 'flex';
+          dialogueText.className = 'dialogue-text suspicious';
+          dialogueText.innerHTML = '«Այս ի՞նչ թվեր եք հորինում... Ինձ հիմարի տեղ մի՛ դրեք, հիմա հերթապահ միլիցիա կկանչեմ։ Ձեր իրական վկայականի համարը նշե՛ք։»';
+          playStateVoiceover('suspicious');
+          badgeInput.focus();
+          break;
+
+        case 'authorized':
+          dialogueBox.style.display = 'flex';
+          badgeForm.style.display = 'none';
+          dialogueText.className = 'dialogue-text authorized';
+          dialogueText.innerHTML = '«Օ՜հ... Հատուկ քննչական արխի՞վ... Հազար ներողություն, ընկե՛ր քննիչ, անձրևի ու մթության մեջ չկողմնորոշվեցի, մտածեցի՝ էլի պատահական մարդ է թակում... Մեզ մոտ ամեն ինչ օրենքով է գրանցված, բոլոր պահանջագրերն ու կնիքները տեղում են: Ահա՛, խնդրեմ, հոկտեմբերի մատյանն է, ինքներդ նայեք։»';
+          ledgerCard.style.display = 'flex';
+          playStateVoiceover('authorized');
+          break;
+      }
+    }
+
+    // Badge verification
+    function handleBadgeSubmit() {
+      const rawVal = badgeInput.value || '';
+      const clean = rawVal.trim().toUpperCase().replace(/\s+/g, '');
+
+      if (
+        clean === '0418' || 
+        clean === 'HF-0418' || 
+        clean === 'HF0418' || 
+        clean === '№0418' || 
+        clean === '№HF-0418' ||
+        clean === 'ՀՖ-0418' ||
+        clean === 'ՀՖ0418'
+      ) {
+        setState('authorized');
+      } else {
+        setState('suspicious');
+      }
+    }
+
+    // STEP 1 -> STEP 2: Approach Window
+    approachWindowBtn.addEventListener('click', () => {
+      setState('window');
+    });
+
+    scenePhoto.addEventListener('click', () => {
+      if (currentState === 'street') {
+        setState('window');
+      }
+    });
+
+    // STEP 2 -> STEP 3: Click ring near the window
+    ringBellBtn.addEventListener('click', () => {
+      playDoorbellRing();
+      ringBellBtn.disabled = true;
+      ringBellLabel.textContent = '🔔 ԶԱՆԳԸ ՀՆՉՈՒՄ Է...';
+      ringBellBtn.style.opacity = '0.7';
+      setTimeout(() => {
+        setState('pharmacist');
+      }, 750);
+    });
+
+    // Replay voiceover
+    replayBtn.addEventListener('click', () => {
+      if (currentState === 'pharmacist' || currentState === 'suspicious' || currentState === 'authorized') {
+        playStateVoiceover(currentState);
+      }
+    });
+
+    // Close button
+    document.getElementById('closeBtn').addEventListener('click', () => {
+      stopAndResetAudio();
+      setState('street');
+      badgeInput.value = '';
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        stopAndResetAudio();
+        setState('street');
+      }
+    });
+  </script>
+</body>
+</html>
